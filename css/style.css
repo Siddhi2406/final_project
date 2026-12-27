@@ -1,0 +1,2414 @@
+
+/* =========================================
+   BTS: BEYOND THE STAGE
+   MAIN STYLESHEET
+========================================= */
+
+
+/* 1. GLOBAL SETTINGS */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #170D25;
+    color: #F0EAF7;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+.section-padding {
+    padding: 100px 8%;
+}
+
+
+/* 2. NAVIGATION BAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px 8%;
+
+    background-color: #170D25;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nav-logo-img {
+    width: auto;
+    height: 46px;         /* bumped up from 32px — try 44px–52px to taste */
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.logo:hover .nav-logo-img {
+    /* subtle lavender tint on hover to match your accents */
+    filter: brightness(0) saturate(100%) invert(68%) sepia(24%) saturate(1375%) hue-rotate(224deg) brightness(98%) contrast(92%);
+    transform: translateY(-1px);
+}
+
+.logo span,
+.footer-brand span {
+    color: #A879D6;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    list-style: none;
+}
+
+.nav-links a {
+    color: #D8CDE3;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #B88BE5;
+}
+
+
+/* 3. HERO SECTION */
+
+.hero {
+    min-height: 85vh;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+
+    padding: 80px 10%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(23, 13, 37, 0.98) 0%,
+            rgba(23, 13, 37, 0.75) 45%,
+            rgba(23, 13, 37, 0.20) 100%
+        ),
+        url("../images/bts-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 700px;
+}
+
+.subtitle,
+.section-label {
+    color: #B88BE5;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: clamp(55px, 8vw, 105px);
+    font-weight: 800;
+    line-height: 1.05;
+
+    letter-spacing: 2px;
+
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: #B88BE5;
+}
+
+.hero-description {
+    color: #D8CDE3;
+
+    font-size: 14px;
+    line-height: 2;
+
+    max-width: 460px;
+    margin-bottom: 35px;
+}
+
+
+/* EXPLORE BUTTON */
+
+.explore-btn {
+    display: inline-block;
+
+    padding: 16px 30px;
+
+    background: #7442A3;
+    color: white;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    border: 1px solid #7442A3;
+
+    transition: all 0.3s ease;
+}
+
+.explore-btn:hover {
+    background: transparent;
+    color: #D0A9F2;
+
+    transform: translateY(-4px);
+
+    border-color: #A879D6;
+}
+
+.hero-bottom {
+    position: absolute;
+    bottom: 30px;
+    left: 10%;
+    right: 10%;
+
+    display: flex;
+    justify-content: space-between;
+
+    color: #C8BBD3;
+
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+
+/* 4. SECTION HEADINGS */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.4;
+
+    margin: 20px 0;
+}
+
+.section-heading h2 span,
+.journey-content h2 span,
+.army-content h2 span {
+    color: #B88BE5;
+}
+
+.section-description {
+    color: #B8A9C7;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* 5. INTRODUCTION SECTION */
+
+.intro {
+    text-align: center;
+    padding: 110px 15%;
+}
+
+.intro .section-heading {
+    margin-bottom: 25px;
+}
+
+.intro-text {
+    max-width: 750px;
+    margin: auto;
+
+    color: #C8BBD3;
+
+    font-size: 14px;
+    line-height: 2.2;
+}
+
+.text-link {
+    display: inline-block;
+
+    color: #B88BE5;
+
+    margin-top: 35px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+
+    transition: 0.3s;
+}
+
+.text-link:hover {
+    color: white;
+}
+
+
+/* 6. MEMBERS SECTION */
+
+.members-section {
+    background-color: #211431;
+}
+
+
+.members-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+}
+
+.member-card {
+    flex: 0 1 calc((100% - 75px) / 4);
+
+    position: relative;
+    overflow: hidden;
+
+    background: #2C1C40;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+.member-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.member-card img {
+    width: 100%;
+    height: 340px;
+
+    object-fit: cover;
+
+    border-radius: 12px 12px 0 0;
+
+    transition: transform 0.5s ease,
+                filter 0.5s ease;
+
+    filter: brightness(0.85);
+}
+
+.member-card:hover img {
+    transform: scale(1.04);
+    filter: brightness(1);
+}
+
+.member-info {
+    padding: 20px;
+    background: #2C1C40;
+}
+
+.member-info h3 {
+    font-size: 17px;
+    letter-spacing: 2px;
+}
+
+.member-info p {
+    color: #B8A9C7;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+.center-button {
+    text-align: center;
+    margin-top: 55px;
+}
+
+
+/* 7. MUSIC / ALBUM SECTION */
+
+.album-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+.album-card {
+    background: #211431;
+
+    overflow: hidden;
+
+    transition: transform 0.3s ease;
+}
+
+.album-card:hover {
+    transform: translateY(-10px);
+}
+
+.album-card img {
+    aspect-ratio: 1 / 1;
+
+    transition: transform 0.5s ease;
+}
+
+.album-card:hover img {
+    transform: scale(1.04);
+}
+
+.album-info {
+    padding: 22px;
+}
+
+.album-info p {
+    color: #B88BE5;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+}
+
+.album-info h3 {
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+
+/* 8. JOURNEY SECTION */
+
+.journey-section {
+    min-height: 80vh;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(23, 13, 37, 0.97),
+            rgba(23, 13, 37, 0.55)
+        ),
+        url("../images/bts-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.journey-content {
+    max-width: 600px;
+}
+
+.journey-content h2,
+.army-content h2 {
+    font-size: clamp(35px, 5vw, 52px);
+
+    line-height: 1.3;
+
+    margin: 25px 0;
+}
+
+.journey-content > p:not(.section-label),
+.army-content > p:not(.section-label) {
+    color: #D0C4DC;
+
+    font-size: 13px;
+    line-height: 2;
+
+    margin-bottom: 30px;
+}
+
+
+/* 9. VIDEO SECTION */
+
+.video-section {
+    text-align: center;
+}
+
+.video-container {
+    max-width: 900px;
+
+    margin: auto;
+
+    position: relative;
+
+    aspect-ratio: 16 / 9;
+}
+
+.video-container iframe {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+}
+
+
+/* 10. ARMY SECTION */
+
+.army-section {
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(23, 13, 37, 0.88),
+            rgba(23, 13, 37, 0.95)
+        ),
+        url("../images/bts-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.army-content {
+    max-width: 750px;
+    margin: auto;
+}
+
+.army-content > p:not(.section-label) {
+    margin-bottom: 35px;
+}
+
+
+/* 11. FOOTER */
+
+.footer {
+    background-color: #10091A;
+
+    padding: 65px 8% 25px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-brand {
+    text-align: center;
+}
+
+.footer-brand h2 {
+    font-size: 35px;
+    letter-spacing: 3px;
+}
+
+.footer-brand p {
+    color: #B8A9C7;
+
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 30px;
+
+    margin: 40px 0;
+}
+
+.footer-links a {
+    color: #C8BBD3;
+
+    font-size: 11px;
+
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #B88BE5;
+}
+
+.footer-note {
+    text-align: center;
+
+    color: #897A99;
+
+    font-size: 10px;
+    line-height: 2;
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+
+    border-top: 1px solid #34243F;
+
+    padding-top: 25px;
+    margin-top: 35px;
+
+    color: #897A99;
+
+    font-size: 10px;
+}
+
+
+/* 12. RESPONSIVE DESIGN */
+
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+    .member-card {
+        flex-basis: calc((100% - 50px) / 3);
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .member-card {
+        flex-basis: calc((100% - 25px) / 2);
+    }
+
+    .member-card img {
+        height: 260px;
+    }
+
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .member-card {
+        flex-basis: calc((100% - 12px) / 2);
+    }
+
+    .member-card img {
+        height: 200px;
+    }
+
+    .member-info {
+        padding: 12px;
+    }
+
+    .member-info h3 {
+        font-size: 13px;
+    }
+
+}
+
+
+/* =========================================
+   MEMBERS PAGE
+========================================= */
+
+
+/* 1. MEMBERS HERO */
+
+.members-hero {
+    min-height: 400px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 80px 8%;
+
+    background:
+        linear-gradient(
+            rgba(23, 13, 37, 0.65),
+            rgba(23, 13, 37, 0.90)
+        ),
+        url("../images/bts-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.members-hero h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    margin: 25px 0;
+
+    font-weight: 800;
+}
+
+.members-hero h1 span {
+    color: #B88BE5;
+}
+
+.members-hero-content > p:last-child {
+    color: #D0C4DC;
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* 2. MEMBERS INTRODUCTION */
+
+.members-intro {
+    text-align: center;
+    padding: 90px 15%;
+}
+
+.members-intro h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    margin: 22px 0;
+}
+
+.members-intro h2 span {
+    color: #B88BE5;
+}
+
+.members-intro > p:last-child {
+    max-width: 750px;
+    margin: auto;
+
+    color: #C8BBD3;
+
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+
+/* 3. ALL MEMBERS GRID */
+
+.all-members {
+    background: #211431;
+}
+
+.all-members-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+}
+
+
+/* 4. PROFILE CARDS */
+
+.profile-card {
+    flex: 0 1 calc((100% - 60px) / 3);
+
+    background: #30203F;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.profile-card:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+
+/* PROFILE IMAGE */
+
+.profile-image {
+    height: 380px;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.profile-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.profile-card:hover .profile-image img {
+    transform: scale(1.06);
+}
+
+.member-number {
+    position: absolute;
+
+    top: 15px;
+    left: 15px;
+
+    padding: 8px 12px;
+
+    background: rgba(23, 13, 37, 0.8);
+
+    color: #D8B8F3;
+
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    border-radius: 5px;
+}
+
+
+/* PROFILE INFORMATION */
+
+.profile-content {
+    padding: 25px;
+}
+
+.member-tag {
+    color: #B88BE5;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.profile-content h3 {
+    font-size: 28px;
+    letter-spacing: 2px;
+
+    margin-bottom: 5px;
+}
+
+.real-name {
+    color: #C8BBD3;
+    font-size: 13px;
+}
+
+.birth-date {
+    color: #A879D6;
+
+    font-size: 11px;
+
+    margin-top: 18px;
+    padding-bottom: 15px;
+
+    border-bottom: 1px solid #4B385D;
+}
+
+.member-bio {
+    color: #C8BBD3;
+
+    font-size: 12px;
+    line-height: 2;
+
+    margin-top: 18px;
+}
+
+
+/* 5. MEMBERS CLOSING SECTION */
+
+.members-closing {
+    min-height: 480px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(23, 13, 37, 0.88),
+            rgba(23, 13, 37, 0.95)
+        ),
+        url("../images/bts-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.closing-content {
+    max-width: 750px;
+}
+
+.closing-content h2 {
+    font-size: clamp(32px, 5vw, 48px);
+
+    line-height: 1.4;
+
+    margin: 25px 0;
+}
+
+.closing-content h2 span {
+    color: #B88BE5;
+}
+
+.closing-content > p:not(.section-label) {
+    color: #C8BBD3;
+
+    font-size: 13px;
+    line-height: 2;
+
+    margin-bottom: 30px;
+}
+
+
+/* 6. MEMBERS PAGE RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .profile-card {
+        flex-basis: calc((100% - 30px) / 2);
+    }
+
+    .profile-image {
+        height: 340px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .members-hero {
+        min-height: 330px;
+    }
+
+    .members-intro {
+        padding: 70px 8%;
+    }
+
+    .profile-card {
+        flex-basis: calc((100% - 20px) / 2);
+    }
+
+    .profile-image {
+        height: 280px;
+    }
+
+    .profile-content {
+        padding: 18px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .all-members-grid {
+        gap: 20px;
+    }
+
+    .profile-card {
+        flex-basis: 100%;
+    }
+
+    .profile-image {
+        height: 350px;
+    }
+
+}
+
+
+/* =========================================
+   DISCOGRAPHY PAGE
+========================================= */
+
+
+/* 1. MUSIC HERO */
+
+.music-hero {
+    min-height: 400px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 80px 8%;
+
+    background:
+        linear-gradient(
+            rgba(23, 13, 37, 0.65),
+            rgba(23, 13, 37, 0.92)
+        ),
+        url("../images/bts-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.music-hero h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    margin: 25px 0;
+}
+
+.music-hero h1 span {
+    color: #B88BE5;
+}
+
+.music-hero-content > p:last-child {
+    color: #D0C4DC;
+    font-size: 14px;
+    line-height: 2;
+}
+
+
+/* 2. MUSIC INTRO */
+
+.music-intro {
+    text-align: center;
+    padding: 90px 15%;
+}
+
+.music-intro h2 {
+    font-size: clamp(30px, 4vw, 44px);
+    margin: 22px 0;
+}
+
+.music-intro h2 span {
+    color: #B88BE5;
+}
+
+.music-intro > p:last-child {
+    max-width: 750px;
+    margin: auto;
+
+    color: #C8BBD3;
+
+    font-size: 13px;
+    line-height: 2.2;
+}
+
+
+/* 3. DISCOGRAPHY SECTION */
+
+.discography-section {
+    background: #211431;
+}
+
+.discography-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 30px;
+}
+
+
+/* 4. ALBUM PROFILE */
+
+.album-profile {
+    background: #30203F;
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+.album-profile:hover {
+    transform: translateY(-8px);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ALBUM COVER */
+
+.album-cover {
+    height: 300px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.album-cover img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+.album-profile:hover .album-cover img {
+    transform: scale(1.05);
+}
+
+.album-year {
+    position: absolute;
+
+    top: 15px;
+    right: 15px;
+
+    padding: 9px 15px;
+
+    background: rgba(23, 13, 37, 0.85);
+
+    color: #D8B8F3;
+
+    font-size: 12px;
+    letter-spacing: 2px;
+
+    border-radius: 6px;
+}
+
+
+/* ALBUM DETAILS */
+
+.album-details {
+    padding: 25px;
+}
+
+.album-category {
+    color: #B88BE5;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 12px;
+}
+
+.album-details h3 {
+    font-size: 17px;
+    line-height: 1.5;
+
+    letter-spacing: 1px;
+}
+
+.album-date {
+    color: #A879D6;
+
+    font-size: 11px;
+
+    margin-top: 12px;
+}
+
+.album-description {
+    color: #C8BBD3;
+
+    font-size: 12px;
+    line-height: 2;
+
+    margin-top: 20px;
+
+    min-height: 120px;
+}
+
+
+/* POPULAR TRACKS */
+
+.album-tracks {
+    margin-top: 20px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #4B385D;
+}
+
+.album-tracks h4 {
+    color: #B88BE5;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    margin-bottom: 15px;
+}
+
+.album-tracks ul {
+    list-style: none;
+}
+
+.album-tracks li {
+    color: #D0C4DC;
+
+    font-size: 12px;
+
+    padding: 9px 0;
+
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+
+/* 5. MUSIC MESSAGE */
+
+.music-message {
+    min-height: 480px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(23, 13, 37, 0.88),
+            rgba(23, 13, 37, 0.95)
+        ),
+        url("../images/bts-hero.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.music-message-content {
+    max-width: 750px;
+}
+
+.music-message h2 {
+    font-size: clamp(32px, 5vw, 48px);
+
+    line-height: 1.4;
+
+    margin: 25px 0;
+}
+
+.music-message h2 span {
+    color: #B88BE5;
+}
+
+.music-message-content > p:not(.section-label) {
+    color: #C8BBD3;
+
+    font-size: 13px;
+    line-height: 2;
+
+    margin-bottom: 30px;
+}
+
+
+/* 6. RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .discography-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .music-hero {
+        min-height: 330px;
+    }
+
+    .music-intro {
+        padding: 70px 8%;
+    }
+
+    .discography-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .album-cover {
+        height: 240px;
+    }
+
+    .album-details {
+        padding: 18px;
+    }
+
+    .album-description {
+        min-height: auto;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .discography-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .album-cover {
+        height: 300px;
+    }
+
+}
+
+/* =========================================
+   OUR JOURNEY PAGE (journey.html)
+========================================= */
+
+/* Scope Journey-only nav tweaks so index, members, discography, etc. stay untouched */
+body.journey-page header {
+    width: 100%;
+    padding: 26px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #170D25;
+}
+
+body.journey-page header nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+body.journey-page header nav a {
+    color: #D8CDE3;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: color 0.3s ease;
+}
+
+body.journey-page header nav a:hover,
+body.journey-page header nav a.active {
+    color: #B88BE5;
+}
+
+@media screen and (max-width: 900px) {
+    body.journey-page header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    body.journey-page header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+}
+
+
+header nav a:hover,
+header nav a.active {
+    color: #B88BE5;
+}
+
+/* PAGE INTRODUCTION (trimmed so it stays balanced with other subpages) */
+
+.journey-intro {
+    text-align: center;
+    padding: 80px 20px 65px;
+    background:
+        linear-gradient(
+            rgba(23, 13, 37, 0.65),
+            rgba(23, 13, 37, 0.92)
+        ),
+        url("../images/bts-hero.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.journey-intro .eyebrow {
+    color: #B88BE5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.journey-intro h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+}
+
+.journey-intro h1 span {
+    color: #B88BE5;
+}
+
+.journey-intro p {
+    color: #D0C4DC;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* TIMELINE SECTION */
+
+.timeline {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 30px 100px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    width: 2px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #A76BDF,
+        #D1A3FA,
+        #A76BDF,
+        transparent
+    );
+    top: 0;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.timeline-item {
+    width: 50%;
+    position: relative;
+    padding: 20px 50px;
+    margin-bottom: 55px;
+}
+
+.timeline-item.left {
+    left: 0;
+}
+
+.timeline-item.right {
+    left: 50%;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background-color: #B77CE5;
+    border: 4px solid #170D25;
+    border-radius: 50%;
+    top: 42px;
+    box-shadow: 0 0 16px rgba(183, 124, 229, 0.7);
+    z-index: 2;
+}
+
+.timeline-item.left::before {
+    right: -8px;
+}
+
+.timeline-item.right::before {
+    left: -8px;
+}
+
+.timeline-card {
+    background-color: #30203F;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(183, 124, 229, 0.18);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+}
+
+.image-wrapper {
+    overflow: hidden;
+}
+
+.timeline-card img {
+    width: 100%;
+    height: 370px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.timeline-card:hover img {
+    transform: scale(1.04);
+}
+
+.card-content {
+    padding: 28px;
+}
+
+.year {
+    display: inline-block;
+    background-color: #513568;
+    color: #D5A7FA;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.era-tag {
+    color: #B88BE5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.card-content h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: #F0EAF7;
+}
+
+.card-content p {
+    color: #C8BBD3;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 12px;
+}
+
+/* TIMELINE ENDING */
+
+.journey-ending {
+    text-align: center;
+    padding: 80px 20px 100px;
+    background: linear-gradient(
+        to bottom,
+        #170D25,
+        #211431
+    );
+}
+
+.journey-ending h2 {
+    font-size: clamp(30px, 4vw, 42px);
+    margin-bottom: 16px;
+}
+
+.journey-ending h2 span {
+    color: #B88BE5;
+}
+
+.journey-ending p {
+    color: #C8BBD3;
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* JOURNEY RESPONSIVE */
+
+@media screen and (max-width: 900px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    header nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .timeline::before {
+        left: 20px;
+    }
+
+    .timeline-item {
+        width: 100%;
+        left: 0 !important;
+        padding: 18px 10px 18px 52px;
+    }
+
+    .timeline-item.left::before,
+    .timeline-item.right::before {
+        left: 12px;
+        right: auto;
+    }
+
+    .timeline-card img {
+        height: 295px;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .journey-intro {
+        padding: 60px 15px 50px;
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+
+    .card-content h2 {
+        font-size: 20px;
+    }
+}
+
+/* =========================================
+   GALLERY PAGE (gallery.html)
+========================================= */
+
+/* 1. GALLERY HERO */
+
+.gallery-hero {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 8%;
+    background:
+        linear-gradient(
+            rgba(23, 13, 37, 0.65),
+            rgba(23, 13, 37, 0.92)
+        ),
+        url("../images/bts-hero.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.gallery-hero h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    font-weight: 800;
+    margin: 25px 0;
+}
+
+.gallery-hero h1 span {
+    color: #B88BE5;
+}
+
+.gallery-hero-content > p:last-child {
+    color: #D0C4DC;
+    font-size: 14px;
+    line-height: 2;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+
+/* 2. GALLERY SECTION & FILTER PILLS */
+
+.gallery-section {
+    background-color: #211431;
+}
+
+/* Hide radio inputs completely without breaking label clicks */
+.gallery-wrapper input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gallery-filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 45px;
+}
+
+.gallery-filters label {
+    padding: 10px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(184, 139, 229, 0.35);
+    background-color: #2C1C40;
+    color: #D8CDE3;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.gallery-filters label:hover {
+    border-color: #B88BE5;
+    color: #FFFFFF;
+}
+
+/* Active filter pill state */
+#filter-all:checked ~ .gallery-filters label[for="filter-all"],
+#filter-concerts:checked ~ .gallery-filters label[for="filter-concerts"],
+#filter-portraits:checked ~ .gallery-filters label[for="filter-portraits"],
+#filter-moments:checked ~ .gallery-filters label[for="filter-moments"] {
+    background-color: #7442A3;
+    border-color: #A879D6;
+    color: #FFFFFF;
+}
+
+/* Hide non-matching gallery items */
+#filter-concerts:checked ~ .gallery-grid .gallery-item:not(.concerts),
+#filter-portraits:checked ~ .gallery-grid .gallery-item:not(.portraits),
+#filter-moments:checked ~ .gallery-grid .gallery-item:not(.moments) {
+    display: none;
+}
+
+
+/* 3. GALLERY GRID & HOVER OVERLAY */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    background-color: #30203F;
+    aspect-ratio: 4 / 3;
+    border: 1px solid rgba(184, 139, 229, 0.14);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, filter 0.4s ease;
+}
+
+.gallery-item figcaption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    background: linear-gradient(
+        to top,
+        rgba(23, 13, 37, 0.92) 0%,
+        rgba(23, 13, 37, 0.2) 55%,
+        transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.gallery-item figcaption span {
+    color: #B88BE5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.gallery-item figcaption h3 {
+    color: #FFFFFF;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.06);
+    filter: brightness(0.8);
+}
+
+.gallery-item:hover figcaption {
+    opacity: 1;
+}
+
+
+/* 4. RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .gallery-hero {
+        min-height: 320px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gallery-item figcaption a.gallery-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: #E2C8FF;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    width: fit-content;
+}
+
+.gallery-item figcaption a.gallery-link:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+.gallery-archives {
+    max-width: 1250px;
+    margin: 55px auto 0;
+    padding-top: 35px;
+    border-top: 1px solid rgba(184, 139, 229, 0.2);
+    text-align: center;
+}
+
+.archive-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.archive-links a {
+    padding: 10px 20px;
+    border-radius: 999px;
+    background-color: #2C1C40;
+    border: 1px solid rgba(184, 139, 229, 0.35);
+    color: #F0EAF7;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+.archive-links a:hover {
+    background-color: #7442A3;
+    border-color: #B88BE5;
+}
+
+/* =========================================
+   REALITY & VARIETY SHOWS (gallery.html)
+========================================= */
+
+.shows-section {
+    background-color: #170D25;
+}
+
+.shows-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.show-card {
+    background-color: #2C1C40;
+    border: 1px solid rgba(184, 139, 229, 0.18);
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.show-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(184, 139, 229, 0.5);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.32);
+}
+
+.show-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.show-badge {
+    background-color: #513568;
+    color: #D5A7FA;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+}
+
+.show-year {
+    color: #B88BE5;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.show-card h3 {
+    color: #F0EAF7;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.show-sub {
+    color: #B88BE5;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 14px;
+}
+
+.show-desc {
+    color: #C8BBD3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+@media (max-width: 1000px) {
+    .shows-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .shows-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   ARMY PAGE (army.html)
+========================================= */
+
+/* 1. ARMY HERO */
+
+.army-hero {
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 8%;
+    background:
+        linear-gradient(
+            rgba(23, 13, 37, 0.68),
+            rgba(23, 13, 37, 0.92)
+        ),
+        url("../images/bts-hero.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.army-hero h1 {
+    font-size: clamp(40px, 6vw, 70px);
+    font-weight: 800;
+    margin: 25px 0;
+}
+
+.army-hero h1 span {
+    color: #B88BE5;
+}
+
+.army-hero-content > p:last-child {
+    color: #D0C4DC;
+    font-size: 14px;
+    line-height: 2;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+
+/* 2. ABOUT ARMY & BORAHAE */
+
+.army-about {
+    background-color: #211431;
+}
+
+.army-about-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.army-info-card {
+    background-color: #30203F;
+    border: 1px solid rgba(184, 139, 229, 0.18);
+    border-radius: 16px;
+    padding: 36px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.army-info-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(184, 139, 229, 0.48);
+}
+
+.borahae-card {
+    background: linear-gradient(145deg, #352149, #291839);
+}
+
+.army-tag {
+    display: inline-block;
+    color: #B88BE5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.army-info-card h2 {
+    font-size: 26px;
+    margin-bottom: 16px;
+}
+
+.army-info-card h2 span {
+    color: #B88BE5;
+}
+
+.army-info-card p {
+    color: #D0C4DC;
+    font-size: 13px;
+    line-height: 2;
+}
+
+
+/* 3. COMMUNITY STATS */
+
+.army-stats-section {
+    background-color: #170D25;
+}
+
+.army-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.army-stat-card {
+    background-color: #2C1C40;
+    border: 1px solid rgba(184, 139, 229, 0.16);
+    border-radius: 14px;
+    padding: 32px 26px;
+    text-align: center;
+}
+
+.army-stat-card h3 {
+    color: #B88BE5;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.army-stat-card p {
+    color: #C8BBD3;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* 4. TRIBUTE WALL & FORM */
+
+.tribute-wall-section {
+    background-color: #211431;
+}
+
+.tribute-notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1150px;
+    margin: 0 auto 60px;
+}
+
+.tribute-note {
+    background-color: #30203F;
+    border-left: 3px solid #B88BE5;
+    border-radius: 12px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.tribute-note p {
+    color: #E8DFF2;
+    font-size: 13px;
+    line-height: 1.9;
+    font-style: italic;
+}
+
+.tribute-note footer {
+    color: #B88BE5;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.army-form-box {
+    max-width: 680px;
+    margin: 0 auto;
+    background-color: #2C1C40;
+    border: 1px solid rgba(184, 139, 229, 0.2);
+    border-radius: 16px;
+    padding: 38px;
+}
+
+.army-form-box h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.army-form-sub {
+    color: #B8A9C7;
+    font-size: 12px;
+    margin-bottom: 26px;
+}
+
+.army-field {
+    margin-bottom: 18px;
+}
+
+.army-field label {
+    display: block;
+    color: #D8CDE3;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.army-field input,
+.army-field textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(184, 139, 229, 0.28);
+    background-color: #170D25;
+    color: #F0EAF7;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border-color 0.25s ease;
+}
+
+.army-field input:focus,
+.army-field textarea:focus {
+    outline: none;
+    border-color: #B88BE5;
+}
+
+.army-form-box .explore-btn {
+    cursor: pointer;
+    margin-top: 6px;
+}
+
+.army-form-note {
+    margin-top: 14px;
+    color: #897A99;
+    font-size: 11px;
+}
+
+
+/* 5. RESPONSIVE */
+
+@media (max-width: 900px) {
+    .army-about-grid,
+    .army-stats-grid,
+    .tribute-notes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .army-hero {
+        min-height: 320px;
+    }
+
+    .army-info-card,
+    .army-form-box {
+        padding: 24px;
+    }
+}
+
+/* =========================================
+   HOME PAGE MEMBER POP-UP MODAL (:target)
+========================================= */
+
+.member-modal {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1000;
+}
+
+.member-modal:target {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 6, 20, 0.82);
+    backdrop-filter: blur(4px);
+}
+
+.modal-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 680px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    background: #2C1C40;
+    border: 1px solid rgba(184, 139, 229, 0.35);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.modal-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+}
+
+.modal-body {
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 26px;
+    color: #D8CDE3;
+    line-height: 1;
+    z-index: 3;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #B88BE5;
+}
+
+.modal-tag {
+    color: #B88BE5;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.modal-body h3 {
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.modal-sub {
+    color: #C8BBD3;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.modal-details {
+    list-style: none;
+    margin-bottom: 22px;
+    border-top: 1px solid rgba(184, 139, 229, 0.2);
+    padding-top: 14px;
+}
+
+.modal-details li {
+    color: #D8CDE3;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.modal-details strong {
+    color: #B88BE5;
+}
+
+@media (max-width: 640px) {
+    .modal-card {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-card img {
+        height: 240px;
+        min-height: 0;
+    }
+}
+
+/* =========================================
+   COLLABORATIONS (discography.html)
+========================================= */
+
+.collabs-section {
+    background-color: #170D25;
+}
+
+.collabs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+.collab-card {
+    background-color: #2C1C40;
+    border: 1px solid rgba(184, 139, 229, 0.18);
+    border-radius: 14px;
+    padding: 26px;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.collab-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(184, 139, 229, 0.48);
+}
+
+.collab-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.collab-badge {
+    background-color: #513568;
+    color: #D5A7FA;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 5px 11px;
+    border-radius: 999px;
+}
+
+.collab-year {
+    color: #B88BE5;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.collab-card h3 {
+    font-size: 17px;
+    margin-bottom: 6px;
+    color: #F0EAF7;
+}
+
+.collab-meta {
+    color: #B88BE5;
+    font-size: 11px;
+    margin-bottom: 12px;
+}
+
+.collab-desc {
+    color: #C8BBD3;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+@media (max-width: 1000px) {
+    .collabs-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .collabs-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   AUDIO & VIDEO SHOWCASE
+========================================= */
+
+.media-section {
+    background-color: #170D25;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.media-card {
+    background-color: #2C1C40;
+    border: 1px solid rgba(184, 139, 229, 0.2);
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.media-badge {
+    width: fit-content;
+    background-color: #513568;
+    color: #D5A7FA;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.media-card h3 {
+    color: #F0EAF7;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.media-sub {
+    color: #B88BE5;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.custom-audio {
+    width: 100%;
+    height: 44px;
+    border-radius: 999px;
+    filter: hue-rotate(245deg) saturate(0.8);
+}
+
+.custom-video {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    background-color: #0E0717;
+    border: 1px solid rgba(184, 139, 229, 0.25);
+}
+
+@media (max-width: 900px) {
+    .media-grid {
+        grid-template-columns: 1fr;
+    }
+}
